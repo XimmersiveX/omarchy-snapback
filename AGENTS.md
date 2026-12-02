@@ -4,10 +4,8 @@ An Omarchy bar widget that saves the open windows as setups and switches between
 (`shell/`: Quickshell QML) is a thin layer over a Python command line (`snapback/`, standard library
 only), which drives Hyprland through `hyprctl` and its `hl.*` Lua API and reads Omarchy's state files.
 
-## Private notes
-
-If `notes/` exists, read `notes/start-here.md` first. It is the maintainer's private hand-over and is
-never committed (`notes` is in `.gitignore`).
+This file is for any coding agent working on this repo, on anyone's machine. Read it as good defaults:
+the developer you're working for can override anything here.
 
 ## Run and test
 
@@ -50,12 +48,10 @@ A change must reach every place it applies:
   Brave tabs; foot, Alacritty, Ghostty and Kitty.
 - **README**, when what users see changes.
 
-**Release rule:** commit, then `omarchy plugin update io.github.ximmersivex.snapback --yes` on the
-desk, then see a live save in `journalctl --user -u snapback`, and only then push.
-
 ## Rules
 
 - Standard library only; Omarchy ships Python 3.
 - Never close or kill a user's window outside a switch's documented rules, and always turn
   `focus_on_activate` back on (restore does it in `finally`).
-- Nothing private in the repo: no real names, emails, home paths, tokens. Author is XimmersiveX.
+- No private data in code, tests or fixtures: no real names, emails, home paths, tokens.
+- Don't open a pull request unless the developer asks for one.

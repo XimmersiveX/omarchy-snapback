@@ -1,0 +1,7 @@
+# One line ending for the whole repo. Python and some editors on Windows write CRLF, and scripted
+# edits kept flipping files between the two, so git counted whole files as changed (Claude's slip,
+# 2026-11-09 to 11-24). Git now stores and checks out LF whatever the editor wrote.
+* text=auto eol=lf
+# cmd's batch files need CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf

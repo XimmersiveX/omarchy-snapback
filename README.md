@@ -89,7 +89,7 @@ omarchy plugin add https://github.com/XimmersiveX/omarchy-snapback --enable
 
 Requirements:
 
-- Omarchy 4 with its Quickshell bar (tested on Omarchy 4.5 and Hyprland 0.56)
+- Omarchy 4 with its Quickshell bar (tested on Omarchy 4.5 and 4.6, Hyprland 0.56 and 0.57)
 - Nothing else to install: Snapback runs on the `python3` Omarchy already has
 
 ### First steps

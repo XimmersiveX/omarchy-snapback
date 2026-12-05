@@ -75,3 +75,41 @@ class DeskWithTvOn(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Hyprland057Workspaces(unittest.TestCase):
+    """Hyprland 0.57 leaves "id" out of special workspaces; saving crashed on them."""
+
+    def strip_special_ids(self, snapshot):
+        def strip(ws):
+            if ws and ws.get("id", 1) <= 0:
+                del ws["id"]
+                ws["type"] = "special" if ws["name"] else ""
+        for w in snapshot["workspaces"]:
+            strip(w)
+        for c in snapshot["clients"]:
+            strip(c["workspace"])
+        for m in snapshot["monitors"]:
+            strip(m.get("specialWorkspace"))
+
+    def test_a_window_on_a_special_workspace_is_saved_as_before(self):
+        import copy
+        from snapback import hypr
+        old = Source.from_dir(FIXTURES / "tv-on-scene")
+        snapshot = copy.deepcopy(old.snapshot)
+        self.strip_special_ids(snapshot)
+        for what, data in snapshot.items():
+            hypr.normalize(what, data)
+        new = capture(Source(snapshot, old.workspaces))
+        before = sorted((w.app, w.workspace, w.owner, w.slot) for w in capture(old))
+        self.assertEqual(sorted((w.app, w.workspace, w.owner, w.slot) for w in new), before)
+        self.assertIn(("snapback-test-s1", "special:snapback-test", None, None), before)
+
+    def test_normalize_gives_regular_special_and_empty_workspaces_their_old_kind_of_id(self):
+        from snapback import hypr
+        workspaces = [{"name": "22"}, {"name": "special:scratchpad"}, {"id": 5, "name": "5"}]
+        hypr.normalize("workspaces", workspaces)
+        self.assertEqual([w["id"] for w in workspaces], [22, -1, 5])
+        monitors = [{"activeWorkspace": {"id": 1, "name": "1"}, "specialWorkspace": {"name": ""}}]
+        hypr.normalize("monitors", monitors)
+        self.assertEqual(monitors[0]["specialWorkspace"]["id"], 0)

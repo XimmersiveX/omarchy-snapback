@@ -30,9 +30,34 @@ def query(what: str, *args: str) -> object:
     except subprocess.TimeoutExpired as exc:
         raise HyprError(f"hyprctl {what} timed out") from exc
     try:
-        return json.loads(result.stdout)
+        data = json.loads(result.stdout)
     except json.JSONDecodeError as exc:
         raise HyprError(f"hyprctl {what} returned non-JSON output") from exc
+    return normalize(what, data)
+
+
+def _workspace_id(ws: object) -> None:
+    if isinstance(ws, dict) and "id" not in ws and "name" in ws:
+        name = str(ws["name"])
+        ws["id"] = int(name) if name.lstrip("-").isdecimal() else (-1 if name else 0)
+
+
+def normalize(what: str, data: object) -> object:
+    """Hyprland 0.57 dropped "id" from special workspaces (they had negative
+    ids before) and from a monitor's empty specialWorkspace (0 before). Put one
+    back, so callers can go on reading a regular workspace as id > 0."""
+    items = data if isinstance(data, list) else [data]
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        if what in ("workspaces", "activeworkspace"):
+            _workspace_id(item)
+        elif what in ("clients", "activewindow"):
+            _workspace_id(item.get("workspace"))
+        elif what == "monitors":
+            _workspace_id(item.get("activeWorkspace"))
+            _workspace_id(item.get("specialWorkspace"))
+    return data
 
 
 def snapshot() -> dict:

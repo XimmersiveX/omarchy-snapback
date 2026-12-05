@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "io.github.ximmersivex.snapback",
   "name": "Snapback",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "XimmersiveX",
   "license": "MIT",
   "description": "Save your desk as setups and switch with one click: apps, screens, tiled layouts and browser tabs come back. Undo a switch, restore at login, one screen or three.",

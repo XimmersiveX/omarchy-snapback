@@ -2,6 +2,11 @@
 
 What changed in each version, for people using Snapback. The newest version is first.
 
+## 0.1.1
+
+- Works with Hyprland 0.57. Saving stopped with an error there whenever a window sat on a special
+  workspace (such as Omarchy's scratchpad), so the desk wasn't autosaved and setups couldn't be saved.
+
 ## 0.1.0
 
 The first release.

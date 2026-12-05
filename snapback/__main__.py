@@ -17,7 +17,7 @@ from . import __version__, apps, browsers, config, hypr, omarchy, plan, restore,
 from .capture import Source, capture
 from .geometry import monitors_from_hypr
 
-TESTED_HYPRLAND = ("v0.56",)
+TESTED_HYPRLAND = ("v0.56", "v0.57")
 # Errors Snapback explains itself; anything else is a bug and gets a traceback.
 EXPECTED = (hypr.HyprError, session.SessionError, config.ConfigError, restore.RestoreError)
 

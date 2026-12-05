@@ -5,7 +5,7 @@
   "version": "0.1.1",
   "author": "XimmersiveX",
   "license": "MIT",
-  "description": "Save your desk as setups and switch with one click: apps, screens, tiled layouts and browser tabs come back. Undo a switch, restore at login, one screen or three.",
+  "description": "Save your desk as setups and switch with one click: Snapback opens your apps and puts them back on their screens, tiled layouts and browser tabs included. Undo a switch, restore at login, one screen or three.",
   "kinds": [
     "bar-widget"
   ],

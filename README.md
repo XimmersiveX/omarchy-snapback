@@ -8,9 +8,9 @@ Save your desk as setups. Switch with one click.
 
 Snapback is an Omarchy bar widget. Save the windows you have open as a **setup** (coding, video
 editing, browsing and music, a clean desk for gaming) and switch between them from the bar. Click
-a setup and your desk becomes it: its apps come back on their screens and workspaces, laid out
-the way you left them, and the windows it doesn't have close. Changed your mind? One more click
-undoes the switch.
+a setup and your desk becomes it: Snapback opens the setup's apps and puts them back on their
+screens and workspaces, laid out the way you left them, and the windows it doesn't have close.
+Changed your mind? One more click undoes the switch.
 
 It also keeps your desk saved as you work, and can put it back after a reboot.
 
@@ -83,6 +83,10 @@ switch off removes it. Nothing is written until you turn it on.
 
 ## Install
 
+Snapback is on the
+[Omarchy plugin marketplace](https://plugins.omarchy.org/plugin.html?id=io.github.ximmersivex.snapback).
+To install it from a terminal:
+
 ```bash
 omarchy plugin add https://github.com/XimmersiveX/omarchy-snapback --enable
 ```
@@ -142,6 +146,8 @@ login. Your setups stay in `~/.local/state/snapback/` until you delete that fold
   sight, opens the setup's windows with their tabs, and closes the ones the browser brought back.
   A plain restore or the one at login lets the browser's own session stand.
 - **Firefox** windows come back without their tabs. Pinned windows are left alone but not re-pinned.
+- **Workspaces:** numbered ones and special ones (the scratchpad) come back. A window on a named
+  workspace (`name:...`) is reported as having no workspace to go back to.
 - **An app Snapback can't place:** if a window's app has no desktop entry Snapback can find, map
   it in `~/.config/snapback/config.toml`:
 
